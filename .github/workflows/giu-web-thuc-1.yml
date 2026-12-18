@@ -1,0 +1,21 @@
+name: Giu web day hoc thuc 1
+on:
+  schedule:
+    - cron: '2-59/10 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: giu-web-thuc-1
+  cancel-in-progress: false
+jobs:
+  ghe-tham-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Ghe tham web lien tuc
+        run: |
+          end=$((SECONDS+21000))
+          while [ $SECONDS -lt $end ]; do
+            curl -fsS -m 60 https://he-thong-day-hoc-online.onrender.com/healthz || true
+            echo
+            sleep 240
+          done
